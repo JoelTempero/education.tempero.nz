@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:sidequest.nz)",
+      "WebFetch(domain:www.sidequest.nz)",
+      "Bash(pip install:*)",
+      "Bash(cd:*)"
+    ]
+  }
+}
