@@ -1922,39 +1922,6 @@
             margin-top: 2px;
         }
 
-        .tier-btn.single-select {
-            cursor: pointer;
-        }
-
-        .tier-btn.single-select .tier-qty-controls {
-            display: none;
-        }
-
-        .dept-portal-btn {
-            background: var(--standard-coral);
-            color: #333;
-            padding: 20px;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            text-align: center;
-            opacity: 0.7;
-            width: 100%;
-            max-width: 250px;
-        }
-
-        .dept-portal-btn:hover {
-            opacity: 0.9;
-        }
-
-        .dept-portal-btn.selected {
-            opacity: 1;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-
         .dept-portal-note {
             color: #999;
             font-size: 0.85rem;
@@ -2999,37 +2966,57 @@
                     <div class="product-content">
                         <p class="product-blurb">A custom-built school website designed from the ground up to reflect your school's identity. From simple informational sites to fully integrated platforms with CMS, newsletters, and third-party connections. Includes hosting, maintenance, and ongoing support.</p>
                         <div class="tier-grid">
-                            <div class="tier-btn entry single-select" data-product="school-website" data-tier="Entry" onclick="selectWebAppTier('school-website', 'Entry', 1180)">
+                            <div class="tier-btn entry" data-product="school-website" data-tier="Entry" data-price="1180">
                                 <div class="tier-header">
                                     <span class="tier-name">Entry</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Entry')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-website-Entry">$1,180</span>
+                                <span class="tier-price">$1,180</span>
                                 <span class="tier-price-breakdown">$700 setup + $480/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Entry', 1180, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-website-Entry">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Entry', 1180, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn basic single-select" data-product="school-website" data-tier="Basic" onclick="selectWebAppTier('school-website', 'Basic', 2280)">
+                            <div class="tier-btn basic" data-product="school-website" data-tier="Basic" data-price="2280">
                                 <div class="tier-header">
                                     <span class="tier-name">Basic</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Basic')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-website-Basic">$2,280</span>
+                                <span class="tier-price">$2,280</span>
                                 <span class="tier-price-breakdown">$1,500 setup + $780/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Basic', 2280, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-website-Basic">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Basic', 2280, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn standard single-select" data-product="school-website" data-tier="Standard" onclick="selectWebAppTier('school-website', 'Standard', 3700)">
+                            <div class="tier-btn standard" data-product="school-website" data-tier="Standard" data-price="3700">
                                 <div class="tier-header">
                                     <span class="tier-name">Standard</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Standard')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-website-Standard">$3,700</span>
+                                <span class="tier-price">$3,700</span>
                                 <span class="tier-price-breakdown">$2,500 setup + $1,200/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Standard', 3700, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-website-Standard">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Standard', 3700, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn premium single-select" data-product="school-website" data-tier="Premium" onclick="selectWebAppTier('school-website', 'Premium', 5800)">
+                            <div class="tier-btn premium" data-product="school-website" data-tier="Premium" data-price="5800">
                                 <div class="tier-header">
                                     <span class="tier-name">Premium</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Premium')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-website-Premium">$5,800</span>
+                                <span class="tier-price">$5,800</span>
                                 <span class="tier-price-breakdown">$4,000 setup + $1,800/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Premium', 5800, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-website-Premium">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Premium', 5800, 1)">+</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3044,37 +3031,57 @@
                     <div class="product-content">
                         <p class="product-blurb">A custom-built school app to keep your community connected. From a simple Progressive Web App through to a fully native iOS and Android experience with deep integrations. Includes hosting, maintenance, and ongoing support.</p>
                         <div class="tier-grid">
-                            <div class="tier-btn entry single-select" data-product="school-app" data-tier="Entry" onclick="selectWebAppTier('school-app', 'Entry', 2080)">
+                            <div class="tier-btn entry" data-product="school-app" data-tier="Entry" data-price="2080">
                                 <div class="tier-header">
                                     <span class="tier-name">Entry</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Entry')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-app-Entry">$2,080</span>
+                                <span class="tier-price">$2,080</span>
                                 <span class="tier-price-breakdown">$1,300 setup + $780/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Entry', 2080, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-app-Entry">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Entry', 2080, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn basic single-select" data-product="school-app" data-tier="Basic" onclick="selectWebAppTier('school-app', 'Basic', 3700)">
+                            <div class="tier-btn basic" data-product="school-app" data-tier="Basic" data-price="3700">
                                 <div class="tier-header">
                                     <span class="tier-name">Basic</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Basic')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-app-Basic">$3,700</span>
+                                <span class="tier-price">$3,700</span>
                                 <span class="tier-price-breakdown">$2,500 setup + $1,200/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Basic', 3700, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-app-Basic">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Basic', 3700, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn standard single-select" data-product="school-app" data-tier="Standard" onclick="selectWebAppTier('school-app', 'Standard', 5800)">
+                            <div class="tier-btn standard" data-product="school-app" data-tier="Standard" data-price="5800">
                                 <div class="tier-header">
                                     <span class="tier-name">Standard</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Standard')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-app-Standard">$5,800</span>
+                                <span class="tier-price">$5,800</span>
                                 <span class="tier-price-breakdown">$4,000 setup + $1,800/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Standard', 5800, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-app-Standard">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Standard', 5800, 1)">+</button>
+                                </div>
                             </div>
-                            <div class="tier-btn premium single-select" data-product="school-app" data-tier="Premium" onclick="selectWebAppTier('school-app', 'Premium', 8400)">
+                            <div class="tier-btn premium" data-product="school-app" data-tier="Premium" data-price="8400">
                                 <div class="tier-header">
                                     <span class="tier-name">Premium</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Premium')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-school-app-Premium">$8,400</span>
+                                <span class="tier-price">$8,400</span>
                                 <span class="tier-price-breakdown">$6,000 setup + $2,400/yr</span>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Premium', 8400, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-school-app-Premium">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Premium', 8400, 1)">+</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3088,15 +3095,20 @@
                     </div>
                     <div class="product-content">
                         <p class="product-blurb">A custom-built portal and management system tailored to a specific department within your school. Everything from CMS and data management to task tracking, file sharing, notifications, and process workflows — all in a secure, purpose-built environment.</p>
-                        <div>
-                            <button class="dept-portal-btn" id="dept-portal-btn" onclick="toggleDeptPortal()">
+                        <div class="tier-grid">
+                            <div class="tier-btn standard" data-product="dept-portal" data-tier="Standard" data-price="4700">
                                 <div class="tier-header">
                                     <span class="tier-name">Department Portal</span>
                                     <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('dept-portal', 'Standard')">i</button>
                                 </div>
-                                <span class="tier-price" id="price-dept-portal">$4,700</span>
+                                <span class="tier-price">$4,700</span>
                                 <span class="tier-price-breakdown">$3,500 setup + $1,200/yr</span>
-                            </button>
+                                <div class="tier-qty-controls">
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('dept-portal', 'Standard', 4700, -1)">&#8722;</button>
+                                    <span class="tier-qty-display" id="qty-dept-portal-Standard">0</span>
+                                    <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('dept-portal', 'Standard', 4700, 1)">+</button>
+                                </div>
+                            </div>
                         </div>
                         <p class="dept-portal-note">Perfect for departments with specific internal goals — e.g. Sports, Performing Arts, or a specific curriculum area that needs its own tailored set of processes and tools to support their work.</p>
                     </div>
@@ -3598,9 +3610,9 @@
             'posters': { active: false, qty: 0, format1x1: false, format16x9: false, format9x16: false },
             'training': { entry: { active: false, students: 5, days: 1 }, basic: { active: false, students: 5, days: 1 }, standard: { active: false, students: 5, days: 1 }, premium: { active: false, students: 5, days: 1 } },
             'musicvideo': { active: false, students: 15, recordingDays: 1, shootDays: 1 },
-            'school-website': { tier: null },
-            'school-app': { tier: null },
-            'dept-portal': { active: false }
+            'school-website': { tiers: {} },
+            'school-app': { tiers: {} },
+            'dept-portal': { tiers: {} }
         };
 
         // Mobile quote panel toggle
@@ -3689,49 +3701,6 @@
             const tierBtn = qtyEl.closest('.tier-btn');
             tierBtn.classList.toggle('selected', qty > 0);
 
-            updateSummary();
-        }
-
-        // Websites & Apps - single-select tier (radio style)
-        function selectWebAppTier(product, tierName, price) {
-            const current = selections[product].tier;
-
-            // Deselect all tiers for this product
-            document.querySelectorAll(`.tier-btn.single-select[data-product="${product}"]`).forEach(btn => {
-                btn.classList.remove('selected');
-            });
-
-            if (current && current.name === tierName) {
-                // Clicking same tier again = deselect
-                selections[product].tier = null;
-            } else {
-                // Select new tier
-                selections[product].tier = { name: tierName, price: price };
-                const btn = document.querySelector(`.tier-btn.single-select[data-product="${product}"][data-tier="${tierName}"]`);
-                if (btn) btn.classList.add('selected');
-            }
-
-            updateSummary();
-        }
-
-        function toggleDeptPortal() {
-            const active = !selections['dept-portal'].active;
-            selections['dept-portal'].active = active;
-            document.getElementById('dept-portal-btn').classList.toggle('selected', active);
-            updateSummary();
-        }
-
-        function removeWebAppTier(product) {
-            selections[product].tier = null;
-            document.querySelectorAll(`.tier-btn.single-select[data-product="${product}"]`).forEach(btn => {
-                btn.classList.remove('selected');
-            });
-            updateSummary();
-        }
-
-        function removeDeptPortal() {
-            selections['dept-portal'].active = false;
-            document.getElementById('dept-portal-btn').classList.remove('selected');
             updateSummary();
         }
 
@@ -4403,63 +4372,31 @@
                 `;
             }
 
-            // School Website
-            if (selections['school-website'].tier) {
-                hasItems = true;
-                const t = selections['school-website'].tier;
-                const info = productDetails['school-website'][t.name];
-                subtotal += t.price;
-
-                html += `
-                    <div class="summary-item">
-                        <div class="summary-item-details">
-                            <div class="summary-item-name">School Website</div>
-                            <div class="summary-item-tier">${t.name}</div>
-                            <div class="summary-item-breakdown">$${info.setup.toLocaleString()} setup + $${info.annual.toLocaleString()}/yr</div>
-                        </div>
-                        <span class="summary-item-price">$${t.price.toLocaleString()}</span>
-                        <button class="summary-item-remove" onclick="removeWebAppTier('school-website')">×</button>
-                    </div>
-                `;
-            }
-
-            // School App
-            if (selections['school-app'].tier) {
-                hasItems = true;
-                const t = selections['school-app'].tier;
-                const info = productDetails['school-app'][t.name];
-                subtotal += t.price;
-
-                html += `
-                    <div class="summary-item">
-                        <div class="summary-item-details">
-                            <div class="summary-item-name">School App</div>
-                            <div class="summary-item-tier">${t.name}</div>
-                            <div class="summary-item-breakdown">$${info.setup.toLocaleString()} setup + $${info.annual.toLocaleString()}/yr</div>
-                        </div>
-                        <span class="summary-item-price">$${t.price.toLocaleString()}</span>
-                        <button class="summary-item-remove" onclick="removeWebAppTier('school-app')">×</button>
-                    </div>
-                `;
-            }
-
-            // Department Portal
-            if (selections['dept-portal'].active) {
-                hasItems = true;
-                const info = productDetails['dept-portal']['Standard'];
-                subtotal += info.price;
-
-                html += `
-                    <div class="summary-item">
-                        <div class="summary-item-details">
-                            <div class="summary-item-name">Department Portal</div>
-                            <div class="summary-item-breakdown">$${info.setup.toLocaleString()} setup + $${info.annual.toLocaleString()}/yr</div>
-                        </div>
-                        <span class="summary-item-price">$${info.price.toLocaleString()}</span>
-                        <button class="summary-item-remove" onclick="removeDeptPortal()">×</button>
-                    </div>
-                `;
-            }
+            // School Website, School App, Department Portal
+            ['school-website', 'school-app', 'dept-portal'].forEach(product => {
+                const tierEntries = Object.entries(selections[product].tiers);
+                if (tierEntries.length > 0) {
+                    hasItems = true;
+                    const names = { 'school-website': 'School Website', 'school-app': 'School App', 'dept-portal': 'Department Portal' };
+                    tierEntries.forEach(([tierName, tierData]) => {
+                        const itemTotal = tierData.price * tierData.quantity;
+                        subtotal += itemTotal;
+                        const info = productDetails[product][tierName];
+                        const qtyText = tierData.quantity > 1 ? ` x ${tierData.quantity}` : '';
+                        html += `
+                            <div class="summary-item">
+                                <div class="summary-item-details">
+                                    <div class="summary-item-name">${names[product]}</div>
+                                    <div class="summary-item-tier">${tierName}${qtyText}</div>
+                                    <div class="summary-item-breakdown">$${info.setup.toLocaleString()} setup + $${info.annual.toLocaleString()}/yr</div>
+                                </div>
+                                <span class="summary-item-price">$${itemTotal.toLocaleString()}</span>
+                                <button class="summary-item-remove" onclick="removeTier('${product}', '${tierName}')">×</button>
+                            </div>
+                        `;
+                    });
+                }
+            });
 
             if (!hasItems) {
                 html = '<div class="summary-empty">Select products to build your quote</div>';
@@ -4574,23 +4511,23 @@
                 discountableSubtotal += campSel2.testimonials * 150;
             }
 
-            // Count School Website (counts as 1 if selected)
-            if (selections['school-website'].tier) {
-                discountableCount += 1;
-                discountableSubtotal += selections['school-website'].tier.price;
-            }
+            // Count School Website
+            Object.values(selections['school-website'].tiers).forEach(tier => {
+                discountableCount += tier.quantity;
+                discountableSubtotal += tier.price * tier.quantity;
+            });
 
-            // Count School App (counts as 1 if selected)
-            if (selections['school-app'].tier) {
-                discountableCount += 1;
-                discountableSubtotal += selections['school-app'].tier.price;
-            }
+            // Count School App
+            Object.values(selections['school-app'].tiers).forEach(tier => {
+                discountableCount += tier.quantity;
+                discountableSubtotal += tier.price * tier.quantity;
+            });
 
-            // Count Department Portal (counts as 1 if active)
-            if (selections['dept-portal'].active) {
-                discountableCount += 1;
-                discountableSubtotal += productDetails['dept-portal']['Standard'].price;
-            }
+            // Count Department Portal
+            Object.values(selections['dept-portal'].tiers).forEach(tier => {
+                discountableCount += tier.quantity;
+                discountableSubtotal += tier.price * tier.quantity;
+            });
 
             // Determine discount percentage
             // 3 projects - 5%, 6 projects - 8%, 12 projects - 12%, 20 projects - 15%
@@ -4657,7 +4594,8 @@
                 'recap-website': { 'Entry': 350, 'Basic': 450, 'Standard': 550, 'Premium': 700 },
                 'pamphlets': { 'Entry': 350, 'Basic': 550, 'Standard': 650, 'Premium': 850 },
                 'school-website': { 'Entry': 1180, 'Basic': 2280, 'Standard': 3700, 'Premium': 5800 },
-                'school-app': { 'Entry': 2080, 'Basic': 3700, 'Standard': 5800, 'Premium': 8400 }
+                'school-app': { 'Entry': 2080, 'Basic': 3700, 'Standard': 5800, 'Premium': 8400 },
+                'dept-portal': { 'Standard': 4700 }
             },
             productions: {
                 'recording-basic': 600,
@@ -4850,7 +4788,7 @@
             }
 
             // Update web product breakdown text
-            ['school-website', 'school-app'].forEach(product => {
+            ['school-website', 'school-app', 'dept-portal'].forEach(product => {
                 const info = productDetails[product];
                 Object.entries(info).forEach(([tierName, tierInfo]) => {
                     const btn = document.querySelector(`.tier-btn[data-product="${product}"][data-tier="${tierName}"]`);
@@ -4866,24 +4804,6 @@
                     }
                 });
             });
-
-            // Update dept portal price
-            const deptPriceEl = document.getElementById('price-dept-portal');
-            const deptBreakdownEl = document.querySelector('.dept-portal-btn .tier-price-breakdown');
-            const deptInfo = productDetails['dept-portal']['Standard'];
-            if (deptPriceEl) {
-                const price = discountPercent > 0 ? Math.round(applyDiscount(deptInfo.price)) : deptInfo.price;
-                deptPriceEl.textContent = `$${price.toLocaleString()}`;
-            }
-            if (deptBreakdownEl) {
-                if (discountPercent > 0) {
-                    const dSetup = Math.round(applyDiscount(deptInfo.setup));
-                    const dAnnual = Math.round(applyDiscount(deptInfo.annual));
-                    deptBreakdownEl.textContent = `$${dSetup.toLocaleString()} setup + $${dAnnual.toLocaleString()}/yr`;
-                } else {
-                    deptBreakdownEl.textContent = `$${deptInfo.setup.toLocaleString()} setup + $${deptInfo.annual.toLocaleString()}/yr`;
-                }
-            }
 
             // Update displayed totals for active packages (without triggering updateSummary again)
             updatePackageTotalsDisplay();
@@ -5462,17 +5382,17 @@
             // Clear music video
             removeProduct('musicvideo');
 
-            // Clear web products
-            ['school-website', 'school-app'].forEach(product => {
-                selections[product].tier = null;
-                document.querySelectorAll(`.tier-btn.single-select[data-product="${product}"]`).forEach(btn => {
+            // Clear web products & dept portal
+            ['school-website', 'school-app', 'dept-portal'].forEach(product => {
+                selections[product].tiers = {};
+                ['Entry', 'Basic', 'Standard', 'Premium'].forEach(tier => {
+                    const el = document.getElementById(`qty-${product}-${tier}`);
+                    if (el) el.textContent = '0';
+                });
+                document.querySelectorAll(`[data-product="${product}"]`).forEach(btn => {
                     btn.classList.remove('selected');
                 });
             });
-
-            // Clear dept portal
-            selections['dept-portal'].active = false;
-            document.getElementById('dept-portal-btn')?.classList.remove('selected');
 
             updateSummary();
         }
