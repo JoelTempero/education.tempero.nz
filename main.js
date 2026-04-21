@@ -2241,3 +2241,39 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeLightbox();
         });
+}
+
+// Staggered scroll reveal
+function initScrollReveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cards = document.querySelectorAll('.product-card[data-product]');
+    cards.forEach(card => card.classList.add('reveal'));
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const card = entry.target;
+            const grid = card.closest('.card-grid');
+            if (!grid) return;
+            const siblings = Array.from(grid.querySelectorAll('.reveal:not(.revealed)'));
+            const visibleBatch = siblings.filter(sibling => {
+                const rect = sibling.getBoundingClientRect();
+                return rect.top < window.innerHeight;
+            });
+
+            visibleBatch.forEach((sibling, i) => {
+                const delay = Math.min(i * 100, 300);
+                sibling.style.transitionDelay = `${delay}ms`;
+                sibling.classList.add('revealed');
+            });
+
+            observer.unobserve(card);
+        });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+}
+
+document.addEventListener('DOMContentLoaded', initScrollReveal);
