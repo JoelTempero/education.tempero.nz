@@ -1,3 +1,47 @@
+        // Card expand/collapse
+        function toggleCard(card) {
+            const isExpanded = card.getAttribute('aria-expanded') === 'true';
+
+            // Collapse any other expanded card in the same grid
+            const grid = card.closest('.card-grid');
+            if (grid) {
+                const expandedCard = grid.querySelector('[aria-expanded="true"]');
+                if (expandedCard && expandedCard !== card) {
+                    expandedCard.setAttribute('aria-expanded', 'false');
+                    expandedCard.querySelector('.card__expanded').setAttribute('aria-hidden', 'true');
+                }
+            }
+
+            // Toggle this card
+            card.setAttribute('aria-expanded', String(!isExpanded));
+            card.querySelector('.card__expanded').setAttribute('aria-hidden', String(isExpanded));
+
+            if (!isExpanded) {
+                const expanded = card.querySelector('.card__expanded');
+                setTimeout(() => expanded.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+            }
+        }
+
+        // Attach click/keyboard listeners to all product cards
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.product-card[data-product]').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.card__expanded') && !e.target.closest('.card__face')) return;
+                    if (e.target.closest('button, input, select, label, a')) return;
+                    toggleCard(card);
+                });
+
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        if (!e.target.closest('.card__expanded')) {
+                            e.preventDefault();
+                            toggleCard(card);
+                        }
+                    }
+                });
+            });
+        });
+
         // Product details for lightbox
         const productDetails = {
             'eoy-highlights': {
