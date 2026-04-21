@@ -34,87 +34,7 @@ body {
     min-height: 100vh;
 }
 
-.logo {
-    display: block;
-    margin: 0 auto 20px auto;
-    max-height: 80px;
-}
-
-h1 {
-    text-align: center;
-    font-size: 3.5rem;
-    font-weight: 400;
-    margin-bottom: 10px;
-    letter-spacing: 0.02em;
-}
-
-h1 span {
-    color: var(--accent-yellow);
-}
-
-.subtitle {
-    text-align: center;
-    font-size: 1.1rem;
-    color: #999;
-    margin-bottom: 50px;
-}
-
-
-.products-section {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.product-card {
-    background: rgba(255,255,255,0.03);
-    border-radius: 16px;
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,0.08);
-}
-
-.product-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    cursor: pointer;
-}
-
-.product-title {
-    font-size: 1.8rem;
-    font-weight: 400;
-}
-
-.product-title span {
-    color: var(--accent-yellow);
-}
-
-.product-blurb {
-    color: #999;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.expand-icon {
-    font-size: 1.5rem;
-    color: #666;
-    transition: transform 0.3s ease;
-}
-
-.product-card.expanded .expand-icon {
-    transform: rotate(180deg);
-}
-
-.product-content {
-    display: none;
-}
-
-.product-card.expanded .product-content {
-    display: block;
-}
-
+/* === TIER BUTTONS & GRID === */
 .tier-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -228,6 +148,7 @@ h1 span {
     font-weight: 700;
 }
 
+/* === ADDONS === */
 .addons-section {
     border-top: 1px solid rgba(255,255,255,0.1);
     padding-top: 15px;
@@ -311,7 +232,7 @@ h1 span {
     font-size: 0.85rem;
 }
 
-/* Campaigns special layout */
+/* === CAMPAIGNS === */
 .campaigns-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -378,7 +299,7 @@ h1 span {
     font-size: 0.9rem;
 }
 
-/* School Productions special layout */
+/* === SCHOOL PRODUCTIONS === */
 .productions-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -437,28 +358,7 @@ h1 span {
     color: #999;
 }
 
-/* Summary Panel */
-.summary-panel {
-    background: rgba(255,255,255,0.03);
-    border-radius: 16px;
-    padding: 30px;
-    border: 1px solid rgba(255,255,255,0.08);
-    position: sticky;
-    top: 40px;
-    height: fit-content;
-}
-
-.summary-title {
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.summary-title span {
-    color: var(--accent-yellow);
-}
-
+/* === SUMMARY ITEMS (inside sidebar) === */
 .summary-items {
     display: flex;
     flex-direction: column;
@@ -533,34 +433,7 @@ h1 span {
     padding: 40px 0;
 }
 
-.summary-totals {
-    border-top: 2px solid rgba(255,255,255,0.1);
-    padding-top: 20px;
-}
-
-.summary-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.summary-line.subtotal {
-    color: #999;
-    font-size: 0.95rem;
-}
-
-.summary-line.gst {
-    color: #888;
-    font-size: 0.9rem;
-}
-
-.summary-line.discount {
-    color: #4ade80;
-    font-size: 0.9rem;
-}
-
-/* Sports builder */
+/* === SPORTS BUILDER === */
 .sports-builder {
     display: flex;
     flex-direction: column;
@@ -798,7 +671,7 @@ h1 span {
     color: #ff9999;
 }
 
-/* Campaigns builder */
+/* === CAMPAIGNS BUILDER === */
 .campaigns-builder {
     display: flex;
     flex-direction: column;
@@ -1008,6 +881,29 @@ h1 span {
     text-align: right;
 }
 
+/* === SUMMARY TOTALS (inside sidebar) === */
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.summary-line.subtotal {
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.summary-line.gst {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.summary-line.discount {
+    color: #4ade80;
+    font-size: 0.9rem;
+}
+
 .summary-line.total {
     margin-top: 12px;
     padding-top: 12px;
@@ -1028,6 +924,7 @@ h1 span {
     color: #ef4444;
 }
 
+/* === CLEAR BUTTON === */
 .clear-btn {
     width: 100%;
     margin-top: 20px;
@@ -1047,7 +944,7 @@ h1 span {
     color: var(--text-light);
 }
 
-/* Budget Setter */
+/* === BUDGET SETTER === */
 .budget-setter {
     margin-top: 25px;
     padding-top: 20px;
@@ -1194,7 +1091,7 @@ h1 span {
     border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-/* Over budget warning states */
+/* === OVER BUDGET WARNING STATES === */
 .sports-slider.over-budget,
 .campaign-slider.over-budget {
     accent-color: #ef4444;
@@ -1210,7 +1107,6 @@ h1 span {
     background: #ef4444;
 }
 
-/* Section-specific over budget styling */
 .sports-builder.over-budget .sports-calc-price,
 .sports-builder.over-budget .sports-fixed-price,
 .sports-builder.over-budget .sports-package-total span:last-child,
@@ -1244,7 +1140,7 @@ h1 span {
     border-color: #ef4444;
 }
 
-/* Budget exceeded state */
+/* === BUDGET EXCEEDED STATE === */
 .tier-btn.budget-exceeded {
     opacity: 0.4;
     filter: grayscale(70%);
@@ -1365,175 +1261,43 @@ h1 span {
     border-bottom: none;
 }
 
-/* Mobile Quote Button - hidden on desktop */
-.mobile-quote-btn {
-    display: none;
+/* === WEBSITES & APPS SECTION === */
+.section-divider span {
+    color: var(--accent-yellow);
 }
 
-.summary-panel-header {
-    display: none;
+.section-divider-subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 20px;
 }
 
-.summary-drag-handle {
-    display: none;
+.tier-price-breakdown {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(0,0,0,0.5);
+    margin-top: 2px;
 }
 
-@media (max-width: 1100px) {
-    .calculator-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .campaigns-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .productions-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.dept-portal-note {
+    color: #999;
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: 15px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(232, 184, 48, 0.3);
 }
 
-/* ===== COMPREHENSIVE MOBILE STYLES ===== */
+.summary-item-breakdown {
+    font-size: 0.7rem;
+    color: #999;
+    font-style: italic;
+}
+
+/* === LEGACY MOBILE — kept styles for internal components === */
 @media (max-width: 768px) {
-    body {
-        padding: 20px 12px;
-        padding-bottom: 80px; /* Space for floating button */
-    }
-
-    .logo {
-        max-height: 60px;
-    }
-
-    h1 {
-        font-size: 2rem;
-        margin-bottom: 8px;
-    }
-
-    .subtitle {
-        font-size: 0.9rem;
-        margin-bottom: 15px;
-    }
-
-    .gst-note-top {
-        font-size: 0.75rem;
-    }
-
-    /* Calculator grid becomes single column on mobile */
-    .calculator-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    /* Mobile floating quote button */
-    .mobile-quote-btn {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: linear-gradient(135deg, #e8b830, #d4a420);
-        color: #1a1a1a;
-        border: none;
-        border-radius: 50px;
-        padding: 12px 24px;
-        font-family: inherit;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        box-shadow: 0 4px 20px rgba(232, 184, 48, 0.4);
-        z-index: 1000;
-        transition: all 0.3s ease;
-    }
-
-    .mobile-quote-btn:hover {
-        transform: translateX(-50%) scale(1.05);
-    }
-
-    .mobile-quote-icon {
-        font-size: 1.2rem;
-    }
-
-    .mobile-quote-total {
-        background: rgba(0,0,0,0.2);
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.9rem;
-    }
-
-    /* Summary panel - slide up from bottom */
-    .summary-panel {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: auto;
-        margin: 0;
-        padding: 20px;
-        padding-top: 10px;
-        border-radius: 20px 20px 0 0;
-        max-height: 85vh;
-        overflow-y: auto;
-        z-index: 1001;
-        transform: translateY(100%);
-        transition: transform 0.3s ease;
-        background: #242424;
-        box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
-    }
-
-    .summary-panel.open {
-        transform: translateY(0);
-    }
-
-    .summary-panel-header {
-        display: flex;
-        justify-content: center;
-        padding: 10px 0;
-        cursor: pointer;
-    }
-
-    .summary-drag-handle {
-        display: block;
-        width: 40px;
-        height: 4px;
-        background: rgba(255,255,255,0.3);
-        border-radius: 2px;
-    }
-
-    .summary-title {
-        font-size: 1.2rem;
-    }
-
-    /* Hide button when panel is open */
-    .mobile-quote-btn.hidden {
-        transform: translateX(-50%) translateY(100px);
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    /* Product cards */
-    .product-card {
-        border-radius: 12px;
-    }
-
-    .product-header {
-        padding: 15px;
-    }
-
-    .product-title {
-        font-size: 1.1rem;
-    }
-
-    .product-content {
-        padding: 15px;
-    }
-
-    .product-blurb {
-        font-size: 0.85rem;
-        margin-bottom: 15px;
-        text-align: left;
-    }
-
     /* Tier grid - 2 columns on mobile */
     .tier-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1748,18 +1512,9 @@ h1 span {
     }
 
     /* Summary totals */
-    .summary-totals {
-        padding-top: 12px;
-    }
-
     .summary-line {
         font-size: 0.85rem;
         padding: 6px 0;
-    }
-
-    .summary-total {
-        font-size: 1rem;
-        padding: 10px 0;
     }
 
     .total-amount {
@@ -1767,11 +1522,6 @@ h1 span {
     }
 
     /* Budget section */
-    .budget-section {
-        padding: 15px;
-        margin-top: 15px;
-    }
-
     .budget-header {
         flex-direction: column;
         align-items: flex-start;
@@ -1795,13 +1545,6 @@ h1 span {
 
     .budget-bar {
         height: 10px;
-    }
-
-    /* GST toggle */
-    .gst-toggle-container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
     }
 
     /* Touch-friendly improvements */
@@ -1830,18 +1573,14 @@ h1 span {
         width: 24px;
         height: 24px;
     }
+
+    .campaigns-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Extra small screens */
 @media (max-width: 400px) {
-    body {
-        padding: 15px 8px;
-    }
-
-    h1 {
-        font-size: 1.6rem;
-    }
-
     .tier-grid {
         grid-template-columns: 1fr 1fr;
         gap: 6px;
@@ -1860,10 +1599,6 @@ h1 span {
         font-size: 0.9rem;
     }
 
-    .product-title {
-        font-size: 1rem;
-    }
-
     .sports-activate-text {
         font-size: 0.85rem;
     }
@@ -1873,51 +1608,6 @@ h1 span {
     }
 }
 
-/* Websites & Apps section */
-.section-divider {
-    text-align: center;
-    font-family: 'Libre Baskerville', serif;
-    font-size: 2rem;
-    font-weight: 400;
-    color: var(--text-light);
-    margin: 40px 0 10px 0;
-    padding: 20px 0 10px 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-}
-
-.section-divider span {
-    color: var(--accent-yellow);
-}
-
-.section-divider-subtitle {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #999;
-    margin-bottom: 20px;
-}
-
-.tier-price-breakdown {
-    display: block;
-    font-size: 0.7rem;
-    color: rgba(0,0,0,0.5);
-    margin-top: 2px;
-}
-
-.dept-portal-note {
-    color: #999;
-    font-size: 0.85rem;
-    font-style: italic;
-    line-height: 1.6;
-    margin-top: 15px;
-    padding-left: 10px;
-    border-left: 2px solid rgba(232, 184, 48, 0.3);
-}
-
-.summary-item-breakdown {
-    font-size: 0.7rem;
-    color: #999;
-    font-style: italic;
-}
 
 /* ===================================================================
    NEW PAGE STRUCTURE — Hero, Card Grid, Sidebar, Footer
@@ -2030,7 +1720,6 @@ h1 span {
     overflow: hidden;
     cursor: pointer;
     transition: border-color var(--transition-hover), box-shadow var(--transition-hover);
-    /* Reset old product-card padding from legacy styles */
     padding: 0;
 }
 
@@ -2055,6 +1744,7 @@ h1 span {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: linear-gradient(135deg, #2a2a2a, #1e1e1e);
 }
 
 .card__thumbnail img {
@@ -2159,7 +1849,6 @@ h1 span {
     );
     position: relative;
     margin: 40px 0;
-    /* Override old text styles */
     text-align: center;
     font-size: 0;
     color: transparent;
