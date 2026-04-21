@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "education-tempero-nz",
     "public": ".",
     "ignore": [
       "firebase.json",
