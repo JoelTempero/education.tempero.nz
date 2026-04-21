@@ -1423,6 +1423,18 @@
 
             // Update budget display
             updateBudgetDisplay(total);
+
+            // Pulse sidebar when items change
+            const sidebar = document.getElementById('summary-panel');
+            if (hasItems && sidebar) {
+                sidebar.classList.remove('pulse');
+                void sidebar.offsetWidth;
+                sidebar.classList.add('pulse');
+
+                totalEl.classList.remove('total-bump');
+                void totalEl.offsetWidth;
+                totalEl.classList.add('total-bump');
+            }
         }
 
         // Store original prices for reference (must match productDetails and HTML)
@@ -2275,5 +2287,114 @@ function initScrollReveal() {
 
     cards.forEach(card => observer.observe(card));
 }
+
+// Hero cinematic zoom pull
+function initHeroZoom() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const videoWrap = hero.querySelector('.hero__video-wrap');
+    const heroContent = hero.querySelector('.hero__content');
+    if (!videoWrap || !heroContent) return;
+
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                const scrollY = window.scrollY;
+                const heroHeight = hero.offsetHeight;
+
+                if (scrollY < heroHeight) {
+                    const progress = scrollY / heroHeight;
+                    const scale = 1 - (progress * 0.15);
+                    const opacity = 1 - (progress * 0.8);
+
+                    videoWrap.style.transform = `scale(${scale})`;
+                    heroContent.style.opacity = opacity;
+                    heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+                } else {
+                    videoWrap.style.transform = 'scale(0.85)';
+                    heroContent.style.opacity = '0';
+                }
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+}
+
+document.addEventListener('DOMContentLoaded', initHeroZoom);
+
+// Video clip mask - add class when video is playing
+function initVideoClipMask() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const video = hero.querySelector('.hero__video');
+    if (!video) return;
+
+    video.addEventListener('playing', () => {
+        hero.classList.add('video-loaded');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initVideoClipMask);
+
+// Magnetic CTA buttons
+function initMagneticButtons() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if ('ontouchstart' in window) return;
+
+    document.addEventListener('mousemove', (e) => {
+        const buttons = document.querySelectorAll('.quote-sidebar__cta, .footer__cta-btn');
+        buttons.forEach(btn => {
+            const rect = btn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const distX = e.clientX - centerX;
+            const distY = e.clientY - centerY;
+            const dist = Math.sqrt(distX * distX + distY * distY);
+
+            if (dist < 120) {
+                const pull = (120 - dist) / 120;
+                btn.style.transform = `translate(${distX * pull * 0.15}px, ${distY * pull * 0.15}px)`;
+            } else {
+                btn.style.transform = '';
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initMagneticButtons);
+
+// Parallax section headings
+function initParallaxHeadings() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const headings = document.querySelectorAll('.section-heading');
+    if (!headings.length) return;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                headings.forEach(heading => {
+                    const rect = heading.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        const progress = (window.innerHeight - rect.top) / (window.innerHeight + heading.offsetHeight);
+                        heading.style.transform = `translateY(${(progress - 0.5) * -20}px)`;
+                    }
+                });
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+}
+
+document.addEventListener('DOMContentLoaded', initParallaxHeadings);
 
 document.addEventListener('DOMContentLoaded', initScrollReveal);

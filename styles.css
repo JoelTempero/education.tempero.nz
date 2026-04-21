@@ -2481,3 +2481,43 @@ body::before {
         transition: none;
     }
 }
+
+/* === VIDEO CLIP MASK TITLE === */
+@media (prefers-reduced-motion: no-preference) {
+    .hero.video-loaded .hero__title-text {
+        mix-blend-mode: difference;
+        background: white;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+/* === QUOTE ADD ANIMATION === */
+@keyframes sidebar-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232, 184, 48, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(232, 184, 48, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 184, 48, 0); }
+}
+
+.quote-sidebar.pulse {
+    animation: sidebar-pulse 0.6s ease;
+}
+
+@keyframes total-bump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.total-bump {
+    display: inline-block;
+    animation: total-bump 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-sidebar.pulse,
+    .total-bump {
+        animation: none;
+    }
+}
