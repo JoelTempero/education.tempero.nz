@@ -1,0 +1,19 @@
+Section,#,Product,Thumbnail Filename,YouTube ID/s,Hook (one line),Notes
+Hero,,Showreel,,,,15-30s video loop for hero background. Put YouTube ID or MP4 filename here.
+Hero,,Headline,,,School Media Done Right,Main title text
+Hero,,Subtitle,,,education.tempero.nz,One line below title
+,,,,,,
+Products,1,End of Year Highlights,,https://www.youtube.com/watch?v=ClVpPRLfPTc,A school year of moments - one cinematic film,Thumbnail: drop in Assets/Images/ e.g. thumb-eoy.jpg
+Products,2,Event Highlights,,"https://www.youtube.com/watch?v=EwuGg1IswxU, https://www.youtube.com/watch?v=T2Is9R21xN8",Single event - instant spotlight,Thumbnail: e.g. thumb-day.jpg
+Products,3,Formal Events,formalthumb,https://www.youtube.com/watch?v=y8U5uT1ktO8&t=3s,Cinematic coverage of your milestone moments,Thumbnail: e.g. thumb-formal.jpg
+Products,4,School Productions,production,"https://www.youtube.com/watch?v=sNf9LIyXw4s, https://www.youtube.com/watch?v=5-gLoIipdwQ",Showtime - captured your way,Thumbnail: e.g. thumb-productions.jpg
+Products,5,Advertising & Campaigns,,"https://www.youtube.com/watch?v=uEcC5nXwOUE, https://www.youtube.com/watch?v=k4kMOHvtXYA&t=10s",Tell your school's unique story,Thumbnail: e.g. thumb-advertising.jpg
+Products,6,Themed Highlights,,https://www.youtube.com/watch?v=FwzAs19FxV0,"Sports, arts, culture - on repeat",Thumbnail: e.g. thumb-themed.jpg
+Products,7,Event Photography,photos,,Professional photos - ready to share,Thumbnail: e.g. thumb-photography.jpg
+Products,8,Graphic Design,design,,Polished materials that represent your school,Thumbnail: e.g. thumb-design.jpg
+Products,9,Student Training,training,,Hands-on video production skills,Thumbnail: e.g. thumb-training.jpg
+Products,10,Music Videos,,https://youtu.be/RbYVRD8rCWs?si=JwHArtC3761y4WBn&t=59,Your students take centre stage,Thumbnail: e.g. thumb-music.jpg
+Products,11,Recap Website,N/A,N/A,"Your digital yearbook, always accessible",Thumbnail: e.g. thumb-recap.jpg
+Products,12,School Website,N/A,N/A,Built from the ground up for your school,Thumbnail: e.g. thumb-website.jpg
+Products,13,School App,N/A,N/A,Keep your community connected,Thumbnail: e.g. thumb-app.jpg
+Products,14,Department Portals,N/A,N/A,Purpose-built tools for your team,Thumbnail: e.g. thumb-portals.jpg

@@ -1,42 +1,90 @@
-        // Card expand/collapse
-        function toggleCard(card) {
-            const isExpanded = card.getAttribute('aria-expanded') === 'true';
+        // Product modal
+        let activeModalCard = null;
 
-            // Collapse any other expanded card in the same grid
-            const grid = card.closest('.card-grid');
-            if (grid) {
-                const expandedCard = grid.querySelector('[aria-expanded="true"]');
-                if (expandedCard && expandedCard !== card) {
-                    expandedCard.setAttribute('aria-expanded', 'false');
-                    expandedCard.querySelector('.card__expanded').setAttribute('aria-hidden', 'true');
-                }
+        function openModal(card) {
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('product-modal-backdrop');
+            const body = document.getElementById('product-modal-body');
+
+            if (activeModalCard) closeModal(false);
+
+            activeModalCard = card;
+            card.setAttribute('aria-expanded', 'true');
+
+            const face = card.querySelector('.card__face');
+            const expanded = card.querySelector('.card__expanded');
+            const faceClone = face.cloneNode(true);
+
+            body.innerHTML = '';
+            body.appendChild(faceClone);
+            body.appendChild(expanded);
+            expanded.setAttribute('aria-hidden', 'false');
+
+            document.body.classList.add('modal-open');
+            backdrop.classList.add('active');
+            backdrop.setAttribute('aria-hidden', 'false');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            modal.scrollTop = 0;
+
+            document.getElementById('product-modal-close').focus();
+        }
+
+        function closeModal(animate) {
+            if (!activeModalCard) return;
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('product-modal-backdrop');
+            const body = document.getElementById('product-modal-body');
+
+            modal.classList.remove('active');
+            backdrop.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            backdrop.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+
+            const expanded = body.querySelector('.card__expanded');
+            if (expanded && activeModalCard) {
+                // Reset any activated lite-youtube embeds back to placeholder,
+                // otherwise re-parenting the iframe reloads it with autoplay=1
+                // and the video starts playing in the background.
+                expanded.querySelectorAll('lite-youtube').forEach(el => {
+                    if (!el.querySelector('iframe')) return;
+                    const fresh = document.createElement('lite-youtube');
+                    for (const attr of el.attributes) fresh.setAttribute(attr.name, attr.value);
+                    el.replaceWith(fresh);
+                });
+                expanded.setAttribute('aria-hidden', 'true');
+                activeModalCard.appendChild(expanded);
+                activeModalCard.setAttribute('aria-expanded', 'false');
             }
 
-            // Toggle this card
-            card.setAttribute('aria-expanded', String(!isExpanded));
-            card.querySelector('.card__expanded').setAttribute('aria-hidden', String(isExpanded));
-
-            if (!isExpanded) {
-                const expanded = card.querySelector('.card__expanded');
-                setTimeout(() => expanded.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
-            }
+            const returnCard = activeModalCard;
+            activeModalCard = null;
+            if (animate !== false && returnCard) returnCard.focus();
         }
 
         // Attach click/keyboard listeners to all product cards
         document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('product-modal-backdrop');
+            const closeBtn = document.getElementById('product-modal-close');
+
+            closeBtn.addEventListener('click', () => closeModal());
+            backdrop.addEventListener('click', () => closeModal());
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && activeModalCard) closeModal();
+            });
+
             document.querySelectorAll('.product-card[data-product]').forEach(card => {
                 card.addEventListener('click', (e) => {
-                    if (e.target.closest('.card__expanded') && !e.target.closest('.card__face')) return;
                     if (e.target.closest('button, input, select, label, a')) return;
-                    toggleCard(card);
+                    openModal(card);
                 });
 
                 card.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
-                        if (!e.target.closest('.card__expanded')) {
-                            e.preventDefault();
-                            toggleCard(card);
-                        }
+                        e.preventDefault();
+                        openModal(card);
                     }
                 });
             });
