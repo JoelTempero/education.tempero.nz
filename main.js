@@ -172,6 +172,18 @@
                     ]
                 }
             },
+            'event-photography': {
+                'Standard': {
+                    price: 650,
+                    details: [
+                        'Priced per event',
+                        'Approx. 2 hours of coverage per event',
+                        'Professionally edited gallery of the best shots',
+                        'Perfect for assemblies, prizegivings, sports days, performances and more',
+                        'Delivered within 1 week'
+                    ]
+                }
+            },
             'formal-events': {
                 'Entry': {
                     price: 500,
@@ -493,7 +505,7 @@
             'sports': { active: false, games: 5, videoMins: 1, socialCut: false },
             'arts': { active: false, events: 5, videoMins: 1, socialCut: false },
             'recap-website': { tiers: {} },
-            'photography': { active: false, sessions: 0 },
+            'event-photography': { tiers: {} },
             'pamphlets': { tiers: {} },
             'posters': { active: false, qty: 0, format1x1: false, format16x9: false, format9x16: false },
             'training': { entry: { active: false, students: 5, days: 1 }, basic: { active: false, students: 5, days: 1 }, standard: { active: false, students: 5, days: 1 }, premium: { active: false, students: 5, days: 1 } },
@@ -550,9 +562,10 @@
                     'school-app': 'School App',
                     'dept-portal': 'Department Portal',
                     'recap-website': 'Recap Website',
-                    'pamphlets': 'Production Pamphlets'
+                    'pamphlets': 'Production Pamphlets',
+                    'event-photography': 'Event Photography'
                 };
-                productName = product === 'dept-portal' ? productNames[product] : `${productNames[product]} – ${tier}`;
+                productName = (product === 'dept-portal' || product === 'event-photography') ? productNames[product] : `${productNames[product]} – ${tier}`;
             }
 
             title.innerHTML = productName.replace(/(\w+)$/, '<span>$1</span>');
@@ -760,34 +773,6 @@
             updateSports();
         }
 
-        // Photography functions
-        function togglePhotography() {
-            const active = document.getElementById('photography-activate').checked;
-            const optionsEl = document.getElementById('photography-options');
-            
-            if (active) {
-                optionsEl.style.display = 'flex';
-                document.getElementById('photography-sessions').value = 1;
-            } else {
-                optionsEl.style.display = 'none';
-            }
-            
-            selections['photography'].active = active;
-            updatePhotography();
-        }
-
-        function updatePhotography() {
-            const active = document.getElementById('photography-activate')?.checked || false;
-            const sessions = parseInt(document.getElementById('photography-sessions').value);
-            selections['photography'] = { active, sessions: active ? sessions : 0 };
-            
-            const total = Math.round(sessions * applyDiscount(150));
-            document.getElementById('photography-sessions-value').textContent = `${sessions} session${sessions !== 1 ? 's' : ''}`;
-            document.getElementById('photography-total').textContent = `$${total.toLocaleString()}`;
-            
-            updateSummary();
-        }
-
         // Posters functions
         function togglePosters() {
             const active = document.getElementById('posters-activate').checked;
@@ -959,7 +944,8 @@
             const productNames = {
                 'eoy-highlights': 'End of Year Highlights',
                 'day-highlights': 'Day Highlights',
-                'formal-events': 'Formal Events'
+                'formal-events': 'Formal Events',
+                'event-photography': 'Event Photography'
             };
 
             // EOY Highlights with events tracking
@@ -990,7 +976,7 @@
             }
 
             // Other standard products
-            ['day-highlights', 'formal-events'].forEach(product => {
+            ['day-highlights', 'formal-events', 'event-photography'].forEach(product => {
                 const tierEntries = Object.entries(selections[product].tiers);
                 if (tierEntries.length > 0) {
                     hasItems = true;
@@ -998,12 +984,15 @@
                         const itemTotal = tierData.price * tierData.quantity;
                         subtotal += itemTotal;
                         const qtyText = tierData.quantity > 1 ? ` × ${tierData.quantity}` : '';
+                        const tierLabel = product === 'event-photography'
+                            ? `${tierData.quantity} event${tierData.quantity !== 1 ? 's' : ''}`
+                            : `${tierName}${qtyText}`;
 
                         html += `
                             <div class="summary-item">
                                 <div class="summary-item-details">
                                     <div class="summary-item-name">${productNames[product]}</div>
-                                    <div class="summary-item-tier">${tierName}${qtyText}</div>
+                                    <div class="summary-item-tier">${tierLabel}</div>
                                 </div>
                                 <span class="summary-item-price">$${itemTotal.toLocaleString()}</span>
                                 <button class="summary-item-remove" onclick="removeTier('${product}', '${tierName}')">×</button>
@@ -1146,24 +1135,6 @@
                         </div>
                     `;
                 });
-            }
-
-            // Photography
-            if (selections['photography'].active) {
-                hasItems = true;
-                const photoTotal = selections['photography'].sessions * 150;
-                subtotal += photoTotal;
-
-                html += `
-                    <div class="summary-item">
-                        <div class="summary-item-details">
-                            <div class="summary-item-name">Event Photography</div>
-                            <div class="summary-item-tier">${selections['photography'].sessions} session${selections['photography'].sessions !== 1 ? 's' : ''}</div>
-                        </div>
-                        <span class="summary-item-price">$${photoTotal.toLocaleString()}</span>
-                        <button class="summary-item-remove" onclick="removeProduct('photography')">×</button>
-                    </div>
-                `;
             }
 
             // Pamphlets
@@ -1344,11 +1315,11 @@
                 discountableSubtotal += tier.price * tier.quantity;
             });
 
-            // Count Photography (counts as 1 if any sessions)
-            if (selections['photography'].active) {
-                discountableCount += 1;
-                discountableSubtotal += selections['photography'].sessions * 150;
-            }
+            // Count Event Photography
+            Object.values(selections['event-photography'].tiers).forEach(tier => {
+                discountableCount += tier.quantity;
+                discountableSubtotal += tier.price * tier.quantity;
+            });
 
             // Count Pamphlets
             Object.values(selections['pamphlets'].tiers).forEach(tier => {
@@ -1491,6 +1462,7 @@
                 'eoy-highlights': { 'Entry': 850, 'Basic': 1750, 'Standard': 3000, 'Premium': 4500 },
                 'day-highlights': { 'Entry': 500, 'Basic': 750, 'Standard': 1600, 'Premium': 2500 },
                 'formal-events': { 'Entry': 500, 'Basic': 1100, 'Standard': 1450, 'Premium': 1850 },
+                'event-photography': { 'Standard': 650 },
                 'recap-website': { 'Entry': 350, 'Basic': 450, 'Standard': 550, 'Premium': 700 },
                 'pamphlets': { 'Entry': 350, 'Basic': 550, 'Standard': 650, 'Premium': 850 },
                 'school-website': { 'Entry': 1180, 'Basic': 2280, 'Standard': 3700, 'Premium': 5800 },
@@ -1515,7 +1487,6 @@
                 'arts-video': 150,
                 'arts-social': 250,
                 'arts-base': 350,
-                'photography': 150,
                 'posters-base': 75,
                 'posters-1x1': 5,
                 'posters-16x9': 5,
@@ -1608,9 +1579,6 @@
             if (artsSocialPrice) artsSocialPrice.textContent = `$${Math.round(applyDiscount(250))}`;
             if (artsBasePrice) artsBasePrice.textContent = `$${Math.round(applyDiscount(350))}`;
 
-            // Update photography price
-            const photoDesc = document.querySelector('#photography-sessions')?.closest('.sports-item')?.querySelector('.sports-item-desc');
-            if (photoDesc) photoDesc.textContent = `$${Math.round(applyDiscount(150))}/session (1hr shoot + 1hr edit)`;
 
             // Update poster prices
             const posterDesc = document.querySelector('#posters-qty')?.closest('.sports-item')?.querySelector('.sports-item-desc');
@@ -1737,12 +1705,6 @@
                 document.getElementById('arts-events-total').textContent = `$${eventsCost}`;
                 document.getElementById('arts-video-total').textContent = `$${videoCost}`;
                 document.getElementById('arts-total').textContent = `$${total.toLocaleString()}`;
-            }
-
-            // Photography
-            if (selections['photography'].active) {
-                const total = Math.round(selections['photography'].sessions * applyDiscount(150));
-                document.getElementById('photography-total').textContent = `$${total.toLocaleString()}`;
             }
 
             // Posters
@@ -1997,18 +1959,6 @@
                 }
             }
 
-            // Check if photography would exceed (minimum 1 session)
-            const photoActivate = document.querySelector('#photography-activate')?.closest('.sports-activate');
-            if (photoActivate) {
-                const photoMinBase = applyDiscount(150);
-                const photoMin = inclGst ? photoMinBase * 1.15 : photoMinBase;
-                if (!selections['photography'].active && photoMin > remaining) {
-                    photoActivate.classList.add('budget-exceeded');
-                } else {
-                    photoActivate.classList.remove('budget-exceeded');
-                }
-            }
-
             // Check if posters would exceed (minimum 1 poster)
             const postersActivate = document.querySelector('#posters-activate')?.closest('.sports-activate');
             if (postersActivate) {
@@ -2065,14 +2015,6 @@
                 } else if (!testimonialsCampaign.classList.contains('budget-exceeded')) {
                     testimonialsCampaign.classList.remove('over-budget');
                 }
-            }
-
-            // Photography
-            const photoBuilder = document.querySelector('#photography-options')?.closest('.sports-builder');
-            if (photoBuilder && selections['photography'].active && remaining < 0) {
-                photoBuilder.classList.add('over-budget');
-            } else if (photoBuilder) {
-                photoBuilder.classList.remove('over-budget');
             }
 
             // Posters
@@ -2188,13 +2130,6 @@
                 document.getElementById('arts-video-total').textContent = '$150';
                 document.getElementById('arts-total').textContent = '$850';
                 document.getElementById('arts-options').style.display = 'none';
-            } else if (product === 'photography') {
-                selections['photography'] = { active: false, sessions: 0 };
-                document.getElementById('photography-activate').checked = false;
-                document.getElementById('photography-sessions').value = 1;
-                document.getElementById('photography-sessions-value').textContent = '1 session';
-                document.getElementById('photography-total').textContent = '$150';
-                document.getElementById('photography-options').style.display = 'none';
             } else if (product === 'posters') {
                 selections['posters'] = { active: false, qty: 0, format1x1: false, format16x9: false, format9x16: false };
                 document.getElementById('posters-activate').checked = false;
@@ -2236,7 +2171,7 @@
 
         function clearAll() {
             // Clear standard products
-            ['eoy-highlights', 'day-highlights', 'formal-events', 'recap-website', 'pamphlets'].forEach(product => {
+            ['eoy-highlights', 'day-highlights', 'formal-events', 'event-photography', 'recap-website', 'pamphlets'].forEach(product => {
                 selections[product].tiers = {};
 
                 ['Entry', 'Basic', 'Standard', 'Premium'].forEach(tier => {
@@ -2267,9 +2202,6 @@
 
             // Clear arts
             removeProduct('arts');
-
-            // Clear photography
-            removeProduct('photography');
 
             // Clear posters
             removeProduct('posters');

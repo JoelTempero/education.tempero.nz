@@ -6,7 +6,7 @@
 - **Design:** Dark theme (#1a1a1a), Interactive Explorer journey, Intensity 4 (Expressive), creative enhancements gated behind prefers-reduced-motion
 - **Hosting:** Firebase Hosting — site `education-tempero-nz` on project `tempero-nz`
 - **Live URL:** https://education-tempero-nz.web.app
-- **Status:** Design iteration in progress — modal UX, device mockups, placeholder content wired in
+- **Status:** Live and iterating — pricing tweaks deployed 2026-09-24; some real images wired in, placeholders remain
 
 ## Playbooks In Use
 
@@ -29,15 +29,24 @@
 - **Cards open in modal** — centered overlay with backdrop fade + scale animation, replaces old in-place grid expand
 - **Device mockups for web products** — CSS device frames with "Rimu Valley School" demo data instead of video embeds for the 4 Websites & Apps cards
 - **Firebase multi-site hosting** — education site is `education-tempero-nz`, separate from main `tempero-nz` site
-- **All 14 products preserved exactly** — same pricing, tiers, volume discounts, custom controls
+- **All 14 products preserved exactly** — same pricing, tiers, volume discounts, custom controls (exceptions, 2026-09-24: Event Photography is $650 per event (~2hrs coverage), replacing the $150/session slider; Websites & Apps no longer show prices)
+- **Web products = pricing on request** — the 4 web cards show a feature list + "Contact for pricing" mailto button (subject pre-filled per product) instead of tier grids
 - **Creative enhancements are additive** — page works perfectly with reduced-motion
 
 ## Known Issues
 - Some legacy CSS may still linger (old summary-line styles, budget styles) — needs QA pass
 - Dead `toggleProduct()` function in main.js — leftover from old expand pattern, safe to remove
 - Mailto CTA quote pre-fill code exists in plan but may not be wired into current updateSummary()
+- Dead web-product pricing code in main.js (productDetails, originalPrices, selections, summary/discount/clearAll loops for recap-website, school-website, school-app, dept-portal). Null-safe and harmless, but can be removed
+- `CONTENT-TEMPLATE.csv` is publicly served (not in the firebase.json ignore list)
+- `Assets/Images/training` has no file extension
 
 ## Session Log
+
+### 2026-09-24
+- Event Photography: $150/session slider → briefly 4 tiers → settled on a single "Per Event" option at $650 (~2hrs coverage each). Sidebar shows "N events"
+- Websites & Apps: replaced all 4 tier grids with feature bullet lists + "Contact for pricing" mailto CTA; new `.web-features` / `.web-contact` styles in styles.css; section subtitle updated
+- Deployed 3x to Firebase (education-tempero-nz)
 
 ### 2026-04-26
 - Replaced in-place card expand with animated centered modal (backdrop fade, scale in, Escape/click-away close)
@@ -56,10 +65,10 @@
 - Created CONTENT-TEMPLATE.md for Joel to fill in assets
 
 ## Next Steps
-1. **Joel: Fill in content** — thumbnails, YouTube IDs, showreel video, review hooks (see CONTENT-TEMPLATE.csv)
-2. **Wire in real content** — replace picsum placeholders and Big Buck Bunny video IDs with Joel's actual assets
-3. **Design feedback pass** — Joel to review modal UX, device mockups, and overall page flow on localhost
-4. **QA pass** — test all 14 products in modal, pricing logic, volume discounts, mobile sidebar, device mockup rendering
-5. **Custom domain** — connect education.tempero.nz to the Firebase hosting site
-6. **Collect testimonials** — add testimonials section to footer when available
-7. **SEO + analytics** — add meta tags, OG image, GA4 when ready to go public
+1. **Decide on "Annual subscription" tags** on the web card faces — keep or remove now pricing is hidden
+2. **Hide CONTENT-TEMPLATE.csv** — add to firebase.json ignore, redeploy
+3. **Clean up dead code** — web-product pricing code + `toggleProduct()` in main.js, legacy CSS
+4. **Wire in remaining real content** — replace picsum placeholders + Big Buck Bunny IDs (see CONTENT-TEMPLATE.csv); fix `training` image extension
+5. **QA pass** — all product modals, pricing/volume discounts, mobile sidebar, device mockups
+6. **Custom domain** — connect education.tempero.nz to the Firebase site
+7. **Testimonials + SEO/analytics** — testimonials section, meta/OG image, GA4

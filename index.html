@@ -617,30 +617,20 @@
                             <p class="card__hook">Professional photos, ready to share</p>
                         </div>
                         <div class="card__expanded" aria-hidden="true">
-                            <p class="card__description">Professional photography to capture your school's important moments. Each session includes one hour of shooting and one hour of editing, delivering polished images ready to share.</p>
-                            <div class="card__custom-controls">
-                                <div class="sports-builder">
-                                    <div class="sports-activate">
-                                        <label class="sports-activate-label">
-                                            <input type="checkbox" id="photography-activate" onchange="togglePhotography()">
-                                            <span class="sports-activate-check"></span>
-                                            <span class="sports-activate-text">Event Photography</span>
-                                            <span class="sports-activate-price">from $150</span>
-                                        </label>
-                                    </div>
-                                    <div class="sports-options" id="photography-options" style="display: none;">
-                                        <div class="sports-item">
-                                            <div class="sports-item-header">
-                                                <span class="sports-item-name">Photography sessions</span>
-                                                <span class="sports-item-desc">$150/session (1hr shoot + 1hr edit)</span>
-                                            </div>
-                                            <div class="sports-item-value">
-                                                <span class="sports-calc-price" id="photography-total">$150</span>
-                                                <div class="sports-slider-container">
-                                                    <input type="range" id="photography-sessions" min="1" max="15" value="1" class="sports-slider" oninput="updatePhotography()">
-                                                    <span class="sports-slider-value" id="photography-sessions-value">1 session</span>
-                                                </div>
-                                            </div>
+                            <p class="card__description">Professional photography to capture your school's important moments. From assemblies to athletics day, we cover the event and deliver a curated gallery of polished, edited images ready for your newsletter, website and socials.</p>
+                            <div class="card__tiers">
+                                <div class="tier-grid">
+                                    <div class="tier-btn standard" data-product="event-photography" data-tier="Standard" data-price="650">
+                                        <div class="tier-header">
+                                            <span class="tier-name">Per Event</span>
+                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('event-photography', 'Standard')">i</button>
+                                        </div>
+                                        <span class="tier-price">$650</span>
+                                        <span class="tier-price-breakdown">Approx. 2 hours coverage per event</span>
+                                        <div class="tier-qty-controls">
+                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('event-photography', 'Standard', 650, -1)">&#8722;</button>
+                                            <span class="tier-qty-display" id="qty-event-photography-Standard">0</span>
+                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('event-photography', 'Standard', 650, 1)">+</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1069,7 +1059,7 @@
             <!-- WEBSITES & APPS SECTION -->
             <section class="product-section" id="web-section" aria-labelledby="web-heading">
                 <h2 class="section-heading" id="web-heading">Websites &amp; Apps</h2>
-                <p class="section-subtitle">Custom-built digital products with annual subscription</p>
+                <p class="section-subtitle">Custom-built digital products for your school. Contact us for pricing</p>
                 <div class="card-grid" id="web-grid">
 
                     <!-- Recap Website -->
@@ -1082,57 +1072,18 @@
                         </div>
                         <div class="card__expanded" aria-hidden="true">
                             <p class="card__description">Your school's digital yearbook - look back on the best moments, bring all the videos into one place and make it the perfect end-of-year gift to send out to your community.</p>
-                            <div class="card__tiers">
-                                <div class="tier-grid">
-                                    <div class="tier-btn entry" data-product="recap-website" data-tier="Entry" data-price="350">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Entry</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('recap-website', 'Entry')">i</button>
-                                        </div>
-                                        <span class="tier-price">$350</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Entry', 350, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-recap-website-Entry">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Entry', 350, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn basic" data-product="recap-website" data-tier="Basic" data-price="450">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Basic</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('recap-website', 'Basic')">i</button>
-                                        </div>
-                                        <span class="tier-price">$450</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Basic', 450, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-recap-website-Basic">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Basic', 450, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn standard" data-product="recap-website" data-tier="Standard" data-price="550">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Standard</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('recap-website', 'Standard')">i</button>
-                                        </div>
-                                        <span class="tier-price">$550</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Standard', 550, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-recap-website-Standard">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Standard', 550, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn premium" data-product="recap-website" data-tier="Premium" data-price="700">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Premium</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('recap-website', 'Premium')">i</button>
-                                        </div>
-                                        <span class="tier-price">$700</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Premium', 700, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-recap-website-Premium">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('recap-website', 'Premium', 700, 1)">+</button>
-                                        </div>
-                                    </div>
-                                </div>
+                            <ul class="web-features">
+                                <li>Digital yearbook website for your school year</li>
+                                <li>Photo galleries of the year's best moments</li>
+                                <li>All your video highlights in one place</li>
+                                <li>Custom design &amp; branding</li>
+                                <li>Interactive timeline</li>
+                                <li>Student &amp; staff spotlights</li>
+                                <li>Archive access for future years</li>
+                            </ul>
+                            <div class="web-contact">
+                                <p class="web-contact__text">Every build is tailored to your school. Get in touch directly for the latest pricing.</p>
+                                <a href="mailto:joel@tempero.nz?subject=Recap%20Website%20enquiry" class="web-contact__btn">Contact for pricing</a>
                             </div>
                         </div>
                     </article>
@@ -1147,61 +1098,20 @@
                         </div>
                         <div class="card__expanded" aria-hidden="true">
                             <p class="card__description">A custom-built school website designed from the ground up to reflect your school's identity. From simple informational sites to fully integrated platforms with CMS, newsletters, and third-party connections. Includes hosting, maintenance, and ongoing support.</p>
-                            <div class="card__tiers">
-                                <div class="tier-grid">
-                                    <div class="tier-btn entry" data-product="school-website" data-tier="Entry" data-price="1180">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Entry</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Entry')">i</button>
-                                        </div>
-                                        <span class="tier-price">$1,180</span>
-                                        <span class="tier-price-breakdown">$700 setup + $480/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Entry', 1180, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-website-Entry">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Entry', 1180, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn basic" data-product="school-website" data-tier="Basic" data-price="2280">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Basic</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Basic')">i</button>
-                                        </div>
-                                        <span class="tier-price">$2,280</span>
-                                        <span class="tier-price-breakdown">$1,500 setup + $780/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Basic', 2280, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-website-Basic">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Basic', 2280, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn standard" data-product="school-website" data-tier="Standard" data-price="3700">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Standard</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Standard')">i</button>
-                                        </div>
-                                        <span class="tier-price">$3,700</span>
-                                        <span class="tier-price-breakdown">$2,500 setup + $1,200/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Standard', 3700, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-website-Standard">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Standard', 3700, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn premium" data-product="school-website" data-tier="Premium" data-price="5800">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Premium</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-website', 'Premium')">i</button>
-                                        </div>
-                                        <span class="tier-price">$5,800</span>
-                                        <span class="tier-price-breakdown">$4,000 setup + $1,800/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Premium', 5800, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-website-Premium">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-website', 'Premium', 5800, 1)">+</button>
-                                        </div>
-                                    </div>
-                                </div>
+                            <ul class="web-features">
+                                <li>Custom design built around your school's identity</li>
+                                <li>Mobile responsive</li>
+                                <li>Events calendar and news/blog</li>
+                                <li>Photo galleries and staff directory</li>
+                                <li>Easy-to-use CMS</li>
+                                <li>Newsletter integration</li>
+                                <li>Integrations (KAMAR, Google Workspace etc.)</li>
+                                <li>SEO &amp; analytics</li>
+                                <li>Hosting, SSL, daily backups and ongoing support</li>
+                            </ul>
+                            <div class="web-contact">
+                                <p class="web-contact__text">Every build is tailored to your school. Get in touch directly for the latest pricing.</p>
+                                <a href="mailto:joel@tempero.nz?subject=School%20Website%20enquiry" class="web-contact__btn">Contact for pricing</a>
                             </div>
                         </div>
                     </article>
@@ -1216,61 +1126,20 @@
                         </div>
                         <div class="card__expanded" aria-hidden="true">
                             <p class="card__description">A custom-built school app to keep your community connected. From a simple Progressive Web App through to a fully native iOS and Android experience with deep integrations. Includes hosting, maintenance, and ongoing support.</p>
-                            <div class="card__tiers">
-                                <div class="tier-grid">
-                                    <div class="tier-btn entry" data-product="school-app" data-tier="Entry" data-price="2080">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Entry</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Entry')">i</button>
-                                        </div>
-                                        <span class="tier-price">$2,080</span>
-                                        <span class="tier-price-breakdown">$1,300 setup + $780/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Entry', 2080, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-app-Entry">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Entry', 2080, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn basic" data-product="school-app" data-tier="Basic" data-price="3700">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Basic</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Basic')">i</button>
-                                        </div>
-                                        <span class="tier-price">$3,700</span>
-                                        <span class="tier-price-breakdown">$2,500 setup + $1,200/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Basic', 3700, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-app-Basic">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Basic', 3700, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn standard" data-product="school-app" data-tier="Standard" data-price="5800">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Standard</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Standard')">i</button>
-                                        </div>
-                                        <span class="tier-price">$5,800</span>
-                                        <span class="tier-price-breakdown">$4,000 setup + $1,800/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Standard', 5800, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-app-Standard">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Standard', 5800, 1)">+</button>
-                                        </div>
-                                    </div>
-                                    <div class="tier-btn premium" data-product="school-app" data-tier="Premium" data-price="8400">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Premium</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('school-app', 'Premium')">i</button>
-                                        </div>
-                                        <span class="tier-price">$8,400</span>
-                                        <span class="tier-price-breakdown">$6,000 setup + $2,400/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Premium', 8400, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-school-app-Premium">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('school-app', 'Premium', 8400, 1)">+</button>
-                                        </div>
-                                    </div>
-                                </div>
+                            <ul class="web-features">
+                                <li>Progressive Web App or native iOS &amp; Android listing</li>
+                                <li>Custom branding</li>
+                                <li>Events calendar, news feed and school info</li>
+                                <li>Push notifications</li>
+                                <li>Absentee and form submissions</li>
+                                <li>Timetable viewer and parent/student portal links</li>
+                                <li>In-app messaging</li>
+                                <li>Deep integrations (SMS, KAMAR etc.)</li>
+                                <li>Hosting, maintenance and ongoing support</li>
+                            </ul>
+                            <div class="web-contact">
+                                <p class="web-contact__text">Every build is tailored to your school. Get in touch directly for the latest pricing.</p>
+                                <a href="mailto:joel@tempero.nz?subject=School%20App%20enquiry" class="web-contact__btn">Contact for pricing</a>
                             </div>
                         </div>
                     </article>
@@ -1285,23 +1154,20 @@
                         </div>
                         <div class="card__expanded" aria-hidden="true">
                             <p class="card__description">A custom-built portal and management system tailored to a specific department within your school. Everything from CMS and data management to task tracking, file sharing, notifications, and process workflows — all in a secure, purpose-built environment.</p>
-                            <div class="card__tiers">
-                                <div class="tier-grid">
-                                    <div class="tier-btn standard" data-product="dept-portal" data-tier="Standard" data-price="4700">
-                                        <div class="tier-header">
-                                            <span class="tier-name">Department Portal</span>
-                                            <button class="tier-info-btn" onclick="event.stopPropagation(); showInfo('dept-portal', 'Standard')">i</button>
-                                        </div>
-                                        <span class="tier-price">$4,700</span>
-                                        <span class="tier-price-breakdown">$3,500 setup + $1,200/yr</span>
-                                        <div class="tier-qty-controls">
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('dept-portal', 'Standard', 4700, -1)">&#8722;</button>
-                                            <span class="tier-qty-display" id="qty-dept-portal-Standard">0</span>
-                                            <button class="tier-qty-btn" onclick="event.stopPropagation(); changeTierQty('dept-portal', 'Standard', 4700, 1)">+</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="dept-portal-note">Perfect for departments with specific internal goals — e.g. Sports, Performing Arts, or a specific curriculum area that needs its own tailored set of processes and tools to support their work.</p>
+                            <ul class="web-features">
+                                <li>Full management for your selected department</li>
+                                <li>CMS &amp; data management</li>
+                                <li>Staff notifications</li>
+                                <li>Task tracking</li>
+                                <li>File storage and sharing</li>
+                                <li>Process management and reviews for events or activities</li>
+                                <li>Secure backend</li>
+                                <li>Monthly support</li>
+                            </ul>
+                            <p class="dept-portal-note">Perfect for departments with specific internal goals — e.g. Sports, Performing Arts, or a specific curriculum area that needs its own tailored set of processes and tools to support their work.</p>
+                            <div class="web-contact">
+                                <p class="web-contact__text">Every build is tailored to your school. Get in touch directly for the latest pricing.</p>
+                                <a href="mailto:joel@tempero.nz?subject=Department%20Portal%20enquiry" class="web-contact__btn">Contact for pricing</a>
                             </div>
                         </div>
                     </article>
