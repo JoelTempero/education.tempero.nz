@@ -482,14 +482,13 @@
                     setup: 3500,
                     annual: 1200,
                     details: [
-                        'Full management for your selected department',
-                        'CMS & data management',
-                        'Notifications for staff',
+                        'Built around your department\'s own processes',
+                        'Records and content in one place',
+                        'Staff notifications',
                         'Task tracking',
                         'File storage and sharing',
-                        'Process management and reviewing events or activities',
-                        'Secure backend',
-                        'Monthly support'
+                        'Planning and review steps for events and activities',
+                        'Secure, staff-only access'
                     ]
                 }
             }
@@ -560,7 +559,7 @@
                     'formal-events': 'Formal Events',
                     'school-website': 'School Website',
                     'school-app': 'School App',
-                    'dept-portal': 'Department Portal',
+                    'dept-portal': 'Department System',
                     'recap-website': 'Recap Website',
                     'pamphlets': 'Production Pamphlets',
                     'event-photography': 'Event Photography'
@@ -1231,12 +1230,12 @@
                 `;
             }
 
-            // School Website, School App, Department Portal
+            // School Website, School App, Department System
             ['school-website', 'school-app', 'dept-portal'].forEach(product => {
                 const tierEntries = Object.entries(selections[product].tiers);
                 if (tierEntries.length > 0) {
                     hasItems = true;
-                    const names = { 'school-website': 'School Website', 'school-app': 'School App', 'dept-portal': 'Department Portal' };
+                    const names = { 'school-website': 'School Website', 'school-app': 'School App', 'dept-portal': 'Department System' };
                     tierEntries.forEach(([tierName, tierData]) => {
                         const itemTotal = tierData.price * tierData.quantity;
                         subtotal += itemTotal;
@@ -1382,7 +1381,7 @@
                 discountableSubtotal += tier.price * tier.quantity;
             });
 
-            // Count Department Portal
+            // Count Department System
             Object.values(selections['dept-portal'].tiers).forEach(tier => {
                 discountableCount += tier.quantity;
                 discountableSubtotal += tier.price * tier.quantity;
