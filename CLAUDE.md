@@ -43,6 +43,9 @@
 
 ## Session Log
 
+### 2026-11-08
+- Department Portals → **Department Systems** (card, summary labels, mailto subject). Generalised to system management; dropped "Monthly support" and "Full management for your selected department"; Performing Arts no longer the lead example — so it doesn't sound like another company's product. Internal `dept-portal` keys/classes unchanged. Deployed (done from a tempero.nz session).
+
 ### 2026-09-24
 - Event Photography: $150/session slider → briefly 4 tiers → settled on a single "Per Event" option at $650 (~2hrs coverage each). Sidebar shows "N events"
 - Websites & Apps: replaced all 4 tier grids with feature bullet lists + "Contact for pricing" mailto CTA; new `.web-features` / `.web-contact` styles in styles.css; section subtitle updated
