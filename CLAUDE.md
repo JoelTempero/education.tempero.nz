@@ -43,6 +43,9 @@
 
 ## Session Log
 
+### 2026-12-18
+- Fonts (Font Book): body font Inter -> Allerta (Google Fonts link, weight 400 only; Allerta has no 500/600). Libre Baskerville unchanged. Not deployed.
+
 ### 2026-11-08
 - Department Portals → **Department Systems** (card, summary labels, mailto subject). Generalised to system management; dropped "Monthly support" and "Full management for your selected department"; Performing Arts no longer the lead example — so it doesn't sound like another company's product. Internal `dept-portal` keys/classes unchanged. Deployed (done from a tempero.nz session).
 
